@@ -9,9 +9,11 @@ import { SignUpPage } from '@/routes/sign-up';
 import { ForgotPasswordPage } from '@/routes/forgot-password';
 import { ResetPasswordPage } from '@/routes/reset-password';
 import ProtectedRoutes from './layouts/protected-routes';
+import AuthHandler from '@/handlers/auth-handler';
 
 const App = () => (
   <Router>
+    <AuthHandler />
     <Routes>
       {/* public routes */}
       <Route element={<PublicLayout />}>

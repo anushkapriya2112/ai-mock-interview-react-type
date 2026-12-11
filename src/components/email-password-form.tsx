@@ -10,6 +10,8 @@ type EmailPasswordFormProps = {
 export const EmailPasswordForm = ({ mode }: EmailPasswordFormProps) => {
   const navigate = useNavigate()
   const { configured } = useAuth()
+  const [name, setName] = useState('')
+  const [imageUrl, setImageUrl] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
@@ -27,6 +29,12 @@ export const EmailPasswordForm = ({ mode }: EmailPasswordFormProps) => {
       const { data, error: signUpError } = await supabase.auth.signUp({
         email: email.trim(),
         password,
+        options: {
+          data: {
+            full_name: name.trim(),
+            avatar_url: imageUrl.trim(),
+          },
+        },
       })
 
       setBusy(false)
@@ -65,6 +73,35 @@ export const EmailPasswordForm = ({ mode }: EmailPasswordFormProps) => {
       )}
 
       <form className="space-y-4" onSubmit={submit}>
+        {isSignUp && (
+          <>
+            <div className="space-y-2">
+              <label className="block text-sm font-medium" htmlFor="full-name">Name</label>
+              <input
+                id="full-name"
+                autoComplete="name"
+                className="w-full rounded-md border px-3 py-2"
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                required
+                disabled={!configured || busy}
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="block text-sm font-medium" htmlFor="image-url">Profile image URL (optional)</label>
+              <input
+                id="image-url"
+                className="w-full rounded-md border px-3 py-2"
+                type="url"
+                placeholder="https://example.com/photo.jpg"
+                value={imageUrl}
+                onChange={(event) => setImageUrl(event.target.value)}
+                disabled={!configured || busy}
+              />
+            </div>
+          </>
+        )}
         <div className="space-y-2">
           <label className="block text-sm font-medium" htmlFor="email">Email address</label>
           <input
